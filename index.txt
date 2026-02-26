@@ -1,0 +1,55 @@
+USE BookstoreDB;
+
+CREATE TABLE Books (
+	BookID INT PRIMARY KEY IDENTITY(1,1),
+	Title VARCHAR(50),
+	Category VARCHAR(50),
+	Price DECIMAL(10, 2),
+	Stock INT,
+	Sold INT
+);
+
+INSERT INTO Books (Title, Category, Price, Stock, Sold) VALUES
+('Learn SQL Fast', 'Programming', 500.00, 20, 12),
+('Cooking Made Simple', 'Cooking', 300.00, 30, 15),
+('Python for Starters', 'Programming', 600.00, 25, 10),
+('The Art of Baking', 'Cooking', 450.00, 18, 9),
+('Gardening Basics', 'Gardening', 250.00, 40, 25),
+('Advanced SQL', 'Programming', 700.00, 10, 4),
+('Green Living Guide', 'Gardening', 350.00, 35, 20);
+
+SELECT MIN(Price) AS MinPrice, MAX(Price) AS MaxPrice FROM Books;
+
+SELECT Category,AVG(Sold) AS AvrgOfSold  FROM Books GROUP BY Category;
+
+SELECT Category,COUNT(Category) AS CountOfCategory FROM Books 
+GROUP BY Category
+HAVING COUNT(Category) > 2;
+
+SELECT Title,Sold FROM Books
+WHERE Sold BETWEEN 10 AND 20;
+
+SELECT Title,Category FROM Books
+WHERE Category IN ('Programming', 'Gardening');
+
+SELECT Title FROM Books
+WHERE Title LIKE '%SQL%';
+
+SELECT Title AS 'Book Name' , Sold AS 'Copies Sold' FROM Books;
+
+SELECT * FROM Books
+WHERE Price > (
+    SELECT AVG(Price)
+    FROM Books
+);
+
+SELECT * FROM Books
+WHERE Price > (
+    SELECT AVG(Price)
+    FROM Books
+);
+
+
+
+
+
